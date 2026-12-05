@@ -8,6 +8,8 @@ un ordre réel ne peut donc pas partir d'ici, même par erreur de configuration.
 
 ## Installation
 
+Prérequis : Python 3.12 ou supérieur (version testée par la CI).
+
 ```bash
 cd alpaca-lab
 python -m venv .venv
