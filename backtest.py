@@ -57,7 +57,7 @@ def executer(
     # Règle 1 : le signal du jour J s'applique à partir de J+1.
     d["position"] = signal.shift(1).fillna(0)
 
-    d["rendement_titre"] = d["cloture"].pct_change().fillna(0)
+    d["rendement_titre"] = d["cloture"].ffill().pct_change().fillna(0)
     d["rendement_strategie"] = d["position"] * d["rendement_titre"]
 
     # Règle 2 : frais à chaque changement de position.
