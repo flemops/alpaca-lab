@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 import requests
@@ -117,7 +117,7 @@ def positions():
 
 def historique(titre: str, jours: int = 365, granularite: str = "1Day"):
     """Cours historiques. Renvoie un DataFrame indexé par date."""
-    debut = (datetime.now(timezone.utc) - timedelta(days=jours)).date().isoformat()
+    debut = (datetime.now(UTC) - timedelta(days=jours)).date().isoformat()
     data = _appel(
         BASE_DONNEES,
         f"/v2/stocks/{titre.upper()}/bars",
