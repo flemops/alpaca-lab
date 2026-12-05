@@ -96,3 +96,10 @@ def test_sans_cles_le_client_ne_contacte_rien(monkeypatch):
     monkeypatch.setattr(alpaca_client, "SECRET", "")
     monkeypatch.setattr(alpaca_client.requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("réseau")))
     assert not alpaca_client.compte()
+
+
+def test_un_cours_manquant_ne_fait_pas_disparaitre_la_variation_suivante():
+    idx = pd.date_range("2025-01-01", periods=3, freq="B")
+    df = pd.DataFrame({"cloture": [100.0, np.nan, 110.0], "haut": [101.0, np.nan, 111.0]}, index=idx)
+    d = backtest.executer(df, pd.Series(1, index=idx))["courbe"]
+    assert d["capital_achat_simple"].iloc[2] == pytest.approx(11_000.0)
